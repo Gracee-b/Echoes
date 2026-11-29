@@ -107,7 +107,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 </div>
 <div class="stats-grid" id="statsSection">
 
-   <div class="glass-card" id="moodSection">
+   <div class="stat-card">
 
         <div class="icon">🔥</div>
 
@@ -151,7 +151,7 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
             <!-- Mood Card -->
 
-            <div class="glass-card">
+            <div class="glass-card" id="moodSection">
 
                 <div class="card-title">
 
@@ -227,53 +227,28 @@ Today's Mood : None
             </div>
 
             <!-- Recent -->
-<div class="glass-card mt-4" id="journalSection">
-
-    <div class="d-flex justify-content-between align-items-center">
-
-        <div class="card-title">
-
-            📖 Past Entries
-            <div class="glass-card mt-4" id="entriesSection">
-
-    <div class="card-title">
-
-        📅 Calendar View
-
-    </div>
-
-    <input
-        type="date"
-        id="calendarDate"
-        class="form-control mt-3">
-
-    <div
-        id="calendarResult"
-        class="mt-4">
-
+<!-- Calendar -->
+<div class="glass-card mt-4" id="calendarSection">
+    <div class="card-title">📅 Calendar View</div>
+    <input type="date" id="calendarDate" class="form-control mt-3">
+    <div id="calendarResult" class="mt-4">
         Select a date to view your journal.
-
     </div>
-
 </div>
 
-        </div>
-
+<!-- Past Entries -->
+<div class="glass-card mt-4" id="entriesSection">
+    <div class="d-flex justify-content-between align-items-center">
+        <div class="card-title">📖 Past Entries</div>
         <span id="entriesCountText"></span>
-
     </div>
-
-    <input
-type="text"
-id="searchInput"
-class="form-control mb-4"
-placeholder="🔍 Search your journal...">
-
-<div id="entriesContainer">
-
+    <input type="text" id="searchInput" class="form-control mb-4"
+           placeholder="🔍 Search your journal...">
+    <div id="entriesContainer"></div>
 </div>
 
-</div>
+
+
             
         </div>
 

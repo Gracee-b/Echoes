@@ -6,7 +6,7 @@
 
 body{
 
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:'Poppins', sans-serif;
 
     background:
     linear-gradient(rgba(255,255,255,.55),
@@ -27,7 +27,7 @@ body{
 
 }
 
-.login-card{
+.signup-card{
 
     width:420px;
 
@@ -91,27 +91,22 @@ label{
 
 }
 
-.btn-primary{
-
-    background:#5C8DF6;
-
+.btn-primary,
+.btn-primary:focus,
+.btn-primary:active{
+    background:linear-gradient(90deg,#6c4df6,#9b4dff);
     border:none;
-
     height:50px;
-
     border-radius:12px;
-
     font-size:18px;
-
+    font-weight:600;
 }
 
 .btn-primary:hover{
-
-    background:#3b6fd9;
-
+    background:linear-gradient(90deg,#5a3ce0,#8a3ef0);
 }
 
-.signup-text{
+.login-text{
 
     margin-top:20px;
 

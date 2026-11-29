@@ -907,3 +907,36 @@ html{
 body.dark #welcome{
     color:#fff !important;
 }
+/* Sticky sidebar */
+.sidebar{
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+    flex-shrink:0;
+}
+
+.menu li{
+    font-size:18px;
+}
+
+/* Calmer heading sizes */
+h1{
+    font-size:44px;
+}
+
+.card-title{
+    font-size:28px;
+}
+/* Dark mode fixes */
+.dark .mood-card{
+    color:#2d2d2d;
+}
+
+.dark .glass-card .glass-card{
+    background:#3b3d54;
+}
+
+.dark #todayDate{
+    color:#c9c9d6;
+}

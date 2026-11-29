@@ -1,0 +1,4 @@
+.vscode/
+*.pdf
+.env
+node_modules/

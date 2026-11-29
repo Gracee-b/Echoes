@@ -28,7 +28,10 @@ form.addEventListener("submit", function (e) {
     }
 
     // Save logged in user
-    localStorage.setItem("currentUser", JSON.stringify(foundUser));
+    localStorage.setItem("currentUser", JSON.stringify({
+    name: foundUser.name,
+    email: foundUser.email
+}));
 
     alert("Login Successful!");
 

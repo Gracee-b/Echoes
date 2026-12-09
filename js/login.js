@@ -1,40 +1,51 @@
-console.log("login.js connected");
+// js/login.js - LocalStorage login (demo-grade auth)
 
 const form = document.getElementById("loginForm");
 
-form.addEventListener("submit", function (e) {
+function showError(text) {
+    let el = form.querySelector("#authMsg");
+    if (!el) {
+        el = document.createElement("p");
+        el.id = "authMsg";
+        el.setAttribute("role", "alert");
+        form.querySelector("button[type=submit]").before(el);
+    }
+    el.className = "small mb-3 text-danger";
+    el.textContent = text;
+}
 
+form.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value; // not trimmed
 
-    if (email === "" || password === "") {
-        alert("Please fill all fields.");
+    if (!email || !password) {
+        showError("Please fill all fields.");
         return;
     }
 
-    // Get all users
-    const users = JSON.parse(localStorage.getItem("users")) || [];
+    let users = [];
+    try {
+        users = JSON.parse(localStorage.getItem("users")) || [];
+    } catch (err) {
+        users = [];
+    }
 
-    // Find matching user
-    const foundUser = users.find(function(user) {
-        return user.email === email && user.password === password;
-    });
+    // Case-insensitive email match also works for accounts created before this change
+    const foundUser = users.find(
+        u => u.email.toLowerCase() === email && u.password === password
+    );
 
     if (!foundUser) {
-        alert("Invalid Email or Password");
+        showError("Invalid email or password.");
         return;
     }
 
-    // Save logged in user
     localStorage.setItem("currentUser", JSON.stringify({
-    name: foundUser.name,
-    email: foundUser.email
-}));
-
-    alert("Login Successful!");
+        name: foundUser.name,
+        email: foundUser.email
+    }));
 
     window.location.href = "journal.html";
-
 });

@@ -2,7 +2,7 @@
 
 Echoes is a journaling web app that uses the Gemini API to understand what you write. Each entry is tagged with a mood and themes, past entries can be searched by meaning, and a weekly reflection spots patterns in your mood.
 
-**Live demo:** _add your Vercel link here_
+**Live demo:**  https://echoes-delta-blond.vercel.app
 
 ---
 
@@ -93,4 +93,4 @@ Optional: set `GEMINI_MODEL` or `GEMINI_EMBED_MODEL` in `.env.local` to use diff
 
 ## 👩‍💻 Author
 
-**Gracee Barkhania**: B.Tech Chemical Engineering, NITK Surathkal
+**Gracee Barkhania**

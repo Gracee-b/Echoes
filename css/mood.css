@@ -1,0 +1,65 @@
+/* AI Insights page (loaded after journal.css) */
+
+.chart-wrap{
+    position:relative;
+    height:320px;
+}
+
+.insight-stats .stat-card h2{
+    font-size:30px;
+}
+
+.reflect-btn{
+    border:none;
+    border-radius:16px;
+    padding:14px 26px;
+    font-size:18px;
+    font-weight:600;
+    color:white;
+    cursor:pointer;
+    background:linear-gradient(90deg,#6c4df6,#9b4dff,#ff5c93);
+    transition:.3s;
+}
+
+.reflect-btn:hover{
+    transform:scale(1.03);
+    box-shadow:0 10px 25px rgba(108,77,246,.4);
+}
+
+.reflect-btn:disabled{
+    opacity:.7;
+    cursor:wait;
+    transform:none;
+}
+
+.reflect-result{
+    margin-top:25px;
+    padding:25px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    line-height:1.7;
+}
+
+.reflect-result h4{
+    color:#6a3cbc;
+    margin-bottom:12px;
+}
+
+.reflect-result .suggestion{
+    margin-top:12px;
+    font-weight:500;
+}
+
+.dark .reflect-result{
+    background:#3b3d54;
+    color:white;
+}
+
+.dark .reflect-result h4{
+    color:#d9c8ff;
+}
+
+@media(max-width:768px){
+    .chart-wrap{ height:260px; }
+}

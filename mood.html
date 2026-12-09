@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Echoes | AI Insights</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/journal.css">
+<link rel="stylesheet" href="css/mood.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            🌸 <span>Echoes</span>
+        </div>
+
+        <ul class="menu">
+
+            <li><a href="journal.html">🏠 Dashboard</a></li>
+            <li><a href="journal.html#journalSection">📝 Journal</a></li>
+            <li><a href="journal.html#entriesSection">📖 Past Entries</a></li>
+            <li class="active"><a href="mood.html">🧠 AI Insights</a></li>
+            <li id="logoutBtn">🚪 Logout</li>
+
+        </ul>
+
+    </aside>
+
+    <main class="content">
+
+        <div class="container py-4">
+
+            <div class="header-card">
+                <div>
+                    <h1>🧠 AI Insights</h1>
+                    <p id="subtitle" class="text-muted mb-0">Patterns from your journal, last 14 days.</p>
+                </div>
+                <div class="profile">
+                    <button id="themeBtn" class="theme-btn">🌙</button>
+                </div>
+            </div>
+
+            <!-- Quick facts -->
+            <div class="stats-grid insight-stats">
+
+                <div class="stat-card">
+                    <div class="icon" id="topMoodIcon">🙂</div>
+                    <h2 id="topMood">-</h2>
+                    <p>Most Common Mood</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="icon">📈</div>
+                    <h2 id="avgScore">-</h2>
+                    <p>Avg Mood (7 days, out of 5)</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="icon">✨</div>
+                    <h2 id="aiCount">0</h2>
+                    <p>AI-Analyzed Entries</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="icon">🏷️</div>
+                    <h2 id="themeTotal">0</h2>
+                    <p>Unique Themes</p>
+                </div>
+
+            </div>
+
+            <!-- Trend chart -->
+            <div class="glass-card">
+                <div class="card-title">📈 Mood Trend</div>
+                <div class="chart-wrap">
+                    <canvas id="trendChart"></canvas>
+                </div>
+                <p id="trendEmpty" class="text-muted text-center" hidden>
+                    Write a few entries to see your mood trend 🌸
+                </p>
+            </div>
+
+            <!-- Themes -->
+            <div class="glass-card mt-4">
+                <div class="card-title">🏷️ What You Write About</div>
+                <div id="themeCloud" class="chips"></div>
+                <p id="themeEmpty" class="text-muted" hidden>
+                    Themes appear once you save entries with AI insights turned on.
+                </p>
+            </div>
+
+            <!-- Weekly reflection -->
+            <div class="glass-card mt-4">
+                <div class="card-title">🌿 Weekly Reflection</div>
+
+                <p class="text-muted">
+                    AI reads your last 7 days of entries and writes a short reflection.
+                    Your entry text is sent to Google's Gemini API when you click the button.
+                </p>
+
+                <button id="reflectBtn" class="reflect-btn">Generate this week's reflection ✨</button>
+
+                <div id="reflectResult" class="reflect-result" hidden></div>
+            </div>
+
+            <footer class="text-center mt-5 mb-3">
+                <hr>
+                <p>Made with ❤️ by Gracee</p>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/mood.js"></script>
+
+</body>
+
+</html>

@@ -1,7 +1,6 @@
 // ===========================================================
-// Echoes - journal.js (refactored)
-// Fixes: XSS, id-based entries, local dates, real streaks,
-// per-day mood, edit-in-place, multi-entry calendar, 1 logout
+// Echoes - journal.js (AI-enabled)
+// AI mood/theme tagging on save + semantic search (press Enter)
 // ===========================================================
 
 // ---------- Helpers ----------
@@ -37,6 +36,7 @@ function newId() {
 
 const DATE_OPTIONS = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
 const MAX_CHARS = 500;
+const MIN_MATCH_SCORE = 0.5; // semantic search cut-off, tune after testing
 
 const moodEmojis = {
     Happy: "😊",
@@ -57,6 +57,7 @@ if (!currentUser || !currentUser.email) {
 
 const entriesKey = `entries_${currentUser.email}`;
 const moodKey = `mood_${currentUser.email}`;
+const aiKey = `aiEnabled_${currentUser.email}`;
 
 // ---------- Storage layer ----------
 
@@ -85,7 +86,13 @@ function loadEntries() {
 }
 
 function saveEntries(entries) {
-    localStorage.setItem(entriesKey, JSON.stringify(entries));
+    try {
+        localStorage.setItem(entriesKey, JSON.stringify(entries));
+        return true;
+    } catch (e) {
+        alert("Browser storage is full. Delete some old entries and try again.");
+        return false;
+    }
 }
 
 // ---------- Welcome + date ----------
@@ -102,6 +109,41 @@ document.getElementById("logoutBtn").addEventListener("click", function () {
         window.location.href = "login.html";
     }
 });
+
+// ---------- AI opt-in ----------
+
+let aiEnabled = localStorage.getItem(aiKey) === "true" && typeof AI !== "undefined";
+
+const aiToggle = document.getElementById("aiToggle");
+if (aiToggle) {
+    aiToggle.checked = aiEnabled;
+    aiToggle.addEventListener("change", function () {
+        aiEnabled = aiToggle.checked && typeof AI !== "undefined";
+        localStorage.setItem(aiKey, String(aiEnabled));
+    });
+}
+
+function setStatus(msg) {
+    const el = document.getElementById("aiStatus");
+    if (el) el.textContent = msg;
+    else console.warn(msg);
+}
+
+// Runs mood/theme analysis and embedding in parallel.
+// Each can fail independently; the entry is always saved.
+async function enrich(text) {
+    if (!aiEnabled) return { ai: null, embedding: null };
+
+    const [a, e] = await Promise.allSettled([
+        AI.analyze(text),
+        AI.embed(text, "document")
+    ]);
+
+    return {
+        ai: a.status === "fulfilled" ? a.value : null,
+        embedding: e.status === "fulfilled" ? e.value.embedding : null
+    };
+}
 
 // ---------- Mood selection (resets every day) ----------
 
@@ -162,7 +204,7 @@ function resetForm() {
     updateCounter();
 }
 
-saveBtn.addEventListener("click", function () {
+saveBtn.addEventListener("click", async function () {
     const text = textarea.value.trim();
 
     if (text === "") {
@@ -170,48 +212,87 @@ saveBtn.addEventListener("click", function () {
         return;
     }
 
-    const entries = loadEntries();
+    saveBtn.disabled = true;
+    saveBtn.textContent = aiEnabled ? "Analyzing… ✨" : "Saving…";
+    setStatus("");
 
-    if (editingId) {
-        // Edit in place: nothing is deleted if the user walks away
-        const entry = entries.find(e => e.id === editingId);
-        if (entry) {
-            entry.text = text;
-            if (selectedMood !== "None") entry.mood = selectedMood;
-            entry.updatedAt = new Date().toISOString();
+    try {
+        const { ai, embedding } = await enrich(text);
+
+        if (aiEnabled && !ai && !embedding) {
+            setStatus("AI is unavailable right now. Entry saved without insights.");
         }
-    } else {
-        const now = new Date();
-        entries.unshift({
-            id: newId(),
-            createdAt: now.toISOString(),
-            dateKey: localDateKey(now),
-            text: text,
-            mood: selectedMood
-        });
-    }
 
-    saveEntries(entries);
-    resetForm();
-    showEntries();
-    updateStats();
-    showCalendarEntry();
+        const entries = loadEntries();
+
+        if (editingId) {
+            // Edit in place: nothing is deleted if the user walks away
+            const entry = entries.find(e => e.id === editingId);
+            if (entry) {
+                entry.text = text;
+                entry.updatedAt = new Date().toISOString();
+                entry.ai = ai;
+                entry.embedding = embedding; // old vector no longer matches the new text
+                if (entry.moodSource === "ai" && ai) entry.mood = ai.mood;
+            }
+        } else {
+            const now = new Date();
+            const userPicked = selectedMood !== "None";
+
+            entries.unshift({
+                id: newId(),
+                createdAt: now.toISOString(),
+                dateKey: localDateKey(now),
+                text: text,
+                mood: userPicked ? selectedMood : (ai ? ai.mood : "None"),
+                moodSource: userPicked ? "user" : (ai ? "ai" : "none"),
+                ai: ai,
+                embedding: embedding
+            });
+        }
+
+        if (saveEntries(entries)) {
+            resetForm();
+            showEntries();
+            updateStats();
+            showCalendarEntry();
+        }
+    } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = editingId ? "Update Entry ✨" : "Save Entry ✨";
+    }
 });
 
 // ---------- Render entries ----------
 
-function entryCardHTML(entry) {
+function entryCardHTML(entry, score) {
     const emoji = moodEmojis[entry.mood] || "📝";
     const moodLabel = entry.mood && entry.mood !== "None" ? entry.mood : "No mood";
     const dateLabel = new Date(entry.createdAt).toLocaleDateString("en-US", DATE_OPTIONS);
 
+    // AI output is untrusted text too: always escape it
+    const themes = ((entry.ai && entry.ai.themes) || [])
+        .map(t => `<span class="chip">#${escapeHTML(t)}</span>`)
+        .join("");
+
+    const insight = entry.ai && entry.ai.insight
+        ? `<div class="insight">✨ ${escapeHTML(entry.ai.insight)}</div>`
+        : "";
+
+    const aiBadge = entry.moodSource === "ai" ? `<span class="ai-badge">AI</span>` : "";
+    const matchBadge = typeof score === "number"
+        ? `<span class="match-badge">${Math.round(score * 100)}% match</span>`
+        : "";
+
     return `
         <div class="entry-card">
             <div class="entry-header">
-                <div>${emoji} ${escapeHTML(moodLabel)}</div>
+                <div>${emoji} ${escapeHTML(moodLabel)} ${aiBadge} ${matchBadge}</div>
                 <div class="entry-date">${escapeHTML(dateLabel)}</div>
             </div>
             <div class="entry-text">${escapeHTML(entry.text)}</div>
+            ${themes ? `<div class="chips">${themes}</div>` : ""}
+            ${insight}
             <div class="entry-buttons">
                 <button class="edit-btn" data-action="edit" data-id="${entry.id}">📝 Edit</button>
                 <button class="delete-btn" data-action="delete" data-id="${entry.id}">🗑 Delete</button>
@@ -235,11 +316,12 @@ function showEntries() {
 
     const filtered = entries.filter(e =>
         e.text.toLowerCase().includes(keyword) ||
-        (e.mood || "").toLowerCase().includes(keyword)
+        (e.mood || "").toLowerCase().includes(keyword) ||
+        ((e.ai && e.ai.themes) || []).some(t => t.includes(keyword))
     );
 
     container.innerHTML = filtered.length
-        ? filtered.map(entryCardHTML).join("")
+        ? filtered.map(e => entryCardHTML(e)).join("")
         : `<p class="text-center text-muted">No matching entries 🔍</p>`;
 }
 
@@ -312,9 +394,53 @@ function updateStats() {
     document.getElementById("monthCount").textContent = thisMonth;
 }
 
-// ---------- Search ----------
+// ---------- Search: keyword while typing, semantic on Enter ----------
 
-document.getElementById("searchInput").addEventListener("input", showEntries);
+const searchInput = document.getElementById("searchInput");
+searchInput.addEventListener("input", showEntries);
+
+searchInput.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+
+    const query = searchInput.value.trim();
+    if (query.length < 3) return;
+
+    if (!aiEnabled) {
+        alert("Turn on AI insights to use smart search.");
+        return;
+    }
+    semanticSearch(query);
+});
+
+async function semanticSearch(query) {
+    const container = document.getElementById("entriesContainer");
+    const indexed = loadEntries().filter(e => Array.isArray(e.embedding));
+
+    if (indexed.length === 0) {
+        container.innerHTML = `<p class="text-center text-muted">
+            No AI-indexed entries yet. Turn on AI insights and save a few entries first ✨</p>`;
+        return;
+    }
+
+    container.innerHTML = `<p class="text-center text-muted">Searching by meaning… 🧠</p>`;
+
+    try {
+        const { embedding } = await AI.embed(query, "query");
+
+        const ranked = indexed
+            .map(e => ({ entry: e, score: AI.cosine(embedding, e.embedding) }))
+            .filter(r => r.score >= MIN_MATCH_SCORE)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 5);
+
+        container.innerHTML = ranked.length
+            ? ranked.map(r => entryCardHTML(r.entry, r.score)).join("")
+            : `<p class="text-center text-muted">No close matches found 🌸</p>`;
+    } catch (err) {
+        container.innerHTML =
+            `<p class="text-center text-muted">Smart search failed: ${escapeHTML(err.message)}</p>`;
+    }
+}
 
 // ---------- Calendar (shows ALL entries of a day) ----------
 

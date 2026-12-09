@@ -10,13 +10,10 @@
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<!-- Google Font -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- Bootstrap Icons -->
 <link rel="stylesheet"
 href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
@@ -35,245 +32,175 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
             🌸 <span>Echoes</span>
         </div>
 
-       <ul class="menu">
+        <ul class="menu">
 
-    <li class="active">
-        <a href="#dashboardSection">🏠 Dashboard</a>
-    </li>
+            <li class="active"><a href="#dashboardSection">🏠 Dashboard</a></li>
+            <li><a href="#journalSection">📝 Journal</a></li>
+            <li><a href="#moodSection">😊 Mood Tracker</a></li>
+            <li><a href="#entriesSection">📖 Past Entries</a></li>
+            <li><a href="#statsSection">📊 Statistics</a></li>
+            <li><a href="mood.html">🧠 AI Insights</a></li>
+            <li id="logoutBtn">🚪 Logout</li>
 
-    <li>
-        <a href="#journalSection">📝 Journal</a>
-    </li>
+        </ul>
 
-    <li>
-        <a href="#moodSection">😊 Mood Tracker</a>
-    </li>
-
-    <li>
-        <a href="#entriesSection">📖 Past Entries</a>
-    </li>
-
-    <li>
-        <a href="#statsSection">📊 Statistics</a>
-    </li>
-
-    <li>
-        <a href="#headerSection">👤 Profile</a>
-    </li>
-
-    <li id="logoutBtn">
-        🚪 Logout
-    </li>
-
-</ul>
     </aside>
 
     <!-- Main Content -->
-
     <main class="content" id="dashboardSection">
 
         <div class="container py-4">
 
             <!-- Header -->
+            <div class="header-card" id="headerSection">
 
-<div class="header-card" id="headerSection">
+                <div>
+                    <h1 id="welcome"></h1>
 
-    <div>
+                    <div class="glass-card mb-4">
+                        <h4>🌸 Quote of the Day</h4>
+                        <p id="dailyQuote"></p>
+                    </div>
 
-        <h1 id="welcome"></h1>
-        <div class="glass-card mb-4">
+                    <p id="todayDate"></p>
+                </div>
 
-    <h4>🌸 Quote of the Day</h4>
+                <div class="profile">
+                    <i class="bi bi-person-circle"></i>
+                    <button id="themeBtn" class="theme-btn">🌙</button>
+                </div>
 
-    <p id="dailyQuote"></p>
+            </div>
 
-</div>
+            <!-- Stats -->
+            <div class="stats-grid" id="statsSection">
 
-        <p id="todayDate"></p>
+                <div class="stat-card">
+                    <div class="icon">🔥</div>
+                    <h2 id="streak">0</h2>
+                    <p>Current Streak</p>
+                </div>
 
-      
+                <div class="stat-card">
+                    <div class="icon">📖</div>
+                    <h2 id="entriesCount">0</h2>
+                    <p>Total Entries</p>
+                </div>
 
-    </div>
+                <div class="stat-card">
+                    <div class="icon">😊</div>
+                    <h2 id="happyCount">0</h2>
+                    <p>Happy Days</p>
+                </div>
 
-    <div class="profile">
+                <div class="stat-card">
+                    <div class="icon">📅</div>
+                    <h2 id="monthCount">0</h2>
+                    <p>This Month</p>
+                </div>
 
-        <i class="bi bi-person-circle"></i>
-        <button id="themeBtn" class="theme-btn">
-    🌙
-</button>
+            </div>
 
-    </div>
-
-</div>
-<div class="stats-grid" id="statsSection">
-
-   <div class="stat-card">
-
-        <div class="icon">🔥</div>
-
-        <h2 id="streak">0</h2>
-
-        <p>Current Streak</p>
-
-    </div>
-
-    <div class="stat-card">
-
-        <div class="icon">📖</div>
-
-        <h2 id="entriesCount">0</h2>
-
-        <p>Total Entries</p>
-
-    </div>
-
-    <div class="stat-card">
-
-        <div class="icon">😊</div>
-
-        <h2 id="happyCount">0</h2>
-
-        <p>Happy Days</p>
-
-    </div>
-
-    <div class="stat-card">
-
-        <div class="icon">📅</div>
-
-        <h2 id="monthCount">0</h2>
-
-        <p>This Month</p>
-
-    </div>
-
-</div>
-
-            <!-- Mood Card -->
-
+            <!-- Mood -->
             <div class="glass-card" id="moodSection">
 
-                <div class="card-title">
+                <div class="card-title">😊 How are you feeling today?</div>
 
-                    😊 How are you feeling today?
+                <div class="mood-grid">
+
+                    <div class="mood-card happy" data-mood="Happy">
+                        <div class="emoji">😊</div>
+                        <div class="mood-name">Happy</div>
+                    </div>
+
+                    <div class="mood-card calm" data-mood="Calm">
+                        <div class="emoji">😌</div>
+                        <div class="mood-name">Calm</div>
+                    </div>
+
+                    <div class="mood-card excited" data-mood="Excited">
+                        <div class="emoji">🤩</div>
+                        <div class="mood-name">Excited</div>
+                    </div>
+
+                    <div class="mood-card okay" data-mood="Okay">
+                        <div class="emoji">🙂</div>
+                        <div class="mood-name">Okay</div>
+                    </div>
+
+                    <div class="mood-card sad" data-mood="Sad">
+                        <div class="emoji">😔</div>
+                        <div class="mood-name">Sad</div>
+                    </div>
 
                 </div>
 
-               <div class="mood-grid">
-
-    <div class="mood-card happy" data-mood="Happy">
-        <div class="emoji">😊</div>
-        <div class="mood-name">Happy</div>
-    </div>
-
-    <div class="mood-card calm" data-mood="Calm">
-        <div class="emoji">😌</div>
-        <div class="mood-name">Calm</div>
-    </div>
-
-    <div class="mood-card excited" data-mood="Excited">
-        <div class="emoji">🤩</div>
-        <div class="mood-name">Excited</div>
-    </div>
-
-    <div class="mood-card okay" data-mood="Okay">
-        <div class="emoji">🙂</div>
-        <div class="mood-name">Okay</div>
-    </div>
-
-    <div class="mood-card sad" data-mood="Sad">
-        <div class="emoji">😔</div>
-        <div class="mood-name">Sad</div>
-    </div>
-
-</div>
-
-<p id="selectedMood">
-
-Today's Mood : None
-
-</p>
-
-            
+                <p id="selectedMood">Today's Mood : None</p>
 
             </div>
 
             <!-- Journal -->
-
             <div class="glass-card mt-4" id="journalSection">
 
-                <div class="card-title">
+                <div class="card-title">📝 Today's Journal</div>
 
-                    📝 Today's Journal
+                <textarea id="journalText" rows="8" placeholder="Write about your day..."></textarea>
 
-                </div>
+                <p id="charCount">0 / 500 characters</p>
 
-                <textarea
-                id="journalText"
-                rows="8"
-                placeholder="Write about your day..."></textarea>
-                <p id="charCount">
+                <label class="ai-toggle">
+                    <input type="checkbox" id="aiToggle"> ✨ Enable AI insights
+                    <small>Your entry text is sent to Google's Gemini API to tag mood and themes.</small>
+                </label>
+                <p id="aiStatus" class="text-muted"></p>
 
-0 / 500 characters
-
-</p>
-
-                <button id="saveBtn">
-
-                    Save Entry ✨
-
-                </button>
+                <button id="saveBtn">Save Entry ✨</button>
 
             </div>
 
-            <!-- Recent -->
-<!-- Calendar -->
-<div class="glass-card mt-4" id="calendarSection">
-    <div class="card-title">📅 Calendar View</div>
-    <input type="date" id="calendarDate" class="form-control mt-3">
-    <div id="calendarResult" class="mt-4">
-        Select a date to view your journal.
-    </div>
-</div>
+            <!-- Calendar -->
+            <div class="glass-card mt-4" id="calendarSection">
 
-<!-- Past Entries -->
-<div class="glass-card mt-4" id="entriesSection">
-    <div class="d-flex justify-content-between align-items-center">
-        <div class="card-title">📖 Past Entries</div>
-        <span id="entriesCountText"></span>
-    </div>
-    <input type="text" id="searchInput" class="form-control mb-4"
-           placeholder="🔍 Search your journal...">
-    <div id="entriesContainer"></div>
-</div>
+                <div class="card-title">📅 Calendar View</div>
 
+                <input type="date" id="calendarDate" class="form-control mt-3">
 
+                <div id="calendarResult" class="mt-4">
+                    Select a date to view your journal.
+                </div>
 
-            
+            </div>
+
+            <!-- Past Entries -->
+            <div class="glass-card mt-4" id="entriesSection">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="card-title">📖 Past Entries</div>
+                    <span id="entriesCountText"></span>
+                </div>
+
+                <input type="text" id="searchInput" class="form-control mb-4"
+                       placeholder="🔍 Search... (press Enter for AI search)">
+
+                <div id="entriesContainer"></div>
+
+            </div>
+
+            <footer class="text-center mt-5 mb-3">
+                <hr>
+                <p>Made with ❤️ by Gracee</p>
+                <p>© 2026 Echoes Journal</p>
+            </footer>
+
         </div>
 
     </main>
 
 </div>
 
+<script src="js/ai.js"></script>
 <script src="js/journal.js"></script>
-<footer class="text-center mt-5 mb-3">
 
-<hr>
-
-<p>
-
-Made with ❤️ by Gracee
-
-</p>
-
-<p>
-
-© 2026 Echoes Journal
-
-</p>
-
-</footer>
 </body>
 
 </html>

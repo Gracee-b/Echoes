@@ -907,7 +907,8 @@ html{
 body.dark #welcome{
     color:#fff !important;
 }
-/* Sticky sidebar */
+
+/* ===== Step 2 layout tweaks ===== */
 .sidebar{
     position:sticky;
     top:0;
@@ -920,7 +921,6 @@ body.dark #welcome{
     font-size:18px;
 }
 
-/* Calmer heading sizes */
 h1{
     font-size:44px;
 }
@@ -928,7 +928,8 @@ h1{
 .card-title{
     font-size:28px;
 }
-/* Dark mode fixes */
+
+/* ===== Dark mode fixes ===== */
 .dark .mood-card{
     color:#2d2d2d;
 }
@@ -940,3 +941,16 @@ h1{
 .dark #todayDate{
     color:#c9c9d6;
 }
+
+/* ===== AI features ===== */
+.ai-toggle{ display:block; margin-top:10px; font-weight:500; }
+.ai-toggle small{ display:block; color:gray; font-weight:400; }
+#aiStatus{ margin:6px 0 0; font-size:14px; min-height:18px; }
+.chips{ margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
+.chip{ background:#efe6ff; color:#6a3cbc; padding:4px 12px; border-radius:20px; font-size:14px; }
+.insight{ margin-top:12px; color:#6a3cbc; font-style:italic; }
+.ai-badge{ background:linear-gradient(90deg,#6c4df6,#ff5c93); color:white; font-size:11px; padding:2px 8px; border-radius:10px; margin-left:6px; }
+.match-badge{ background:#e6f7ea; color:#2e8b57; font-size:12px; padding:2px 8px; border-radius:10px; margin-left:6px; }
+.dark .chip{ background:#3b3d54; color:#d9c8ff; }
+.dark .insight{ color:#d9c8ff; }
+.dark .ai-toggle small{ color:#bbbbbb; }
